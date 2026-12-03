@@ -201,5 +201,46 @@ function showMessage() {
 }
 </script>
 
+<section class="section" id="chatbot">
+  <h2>Meet Glitch AI Assistant</h2>
+  <p>Ask a question and explore the future of AI.</p>
+
+  <div class="card" style="max-width:600px;margin:30px auto;">
+    <div id="chatMessages" style="min-height:150px;text-align:left;padding:10px;">
+      <p style="color:#71caff;">🤖 Glitch AI: Hello! Welcome. I'm your AI assistant interface.</p>
+    </div>
+
+    <input
+      id="userMessage"
+      type="text"
+      placeholder="Type your message..."
+      style="width:100%;padding:14px;border-radius:8px;margin-bottom:12px;"
+    >
+
+    <button class="btn" onclick="sendMessage()">Send Message</button>
+  </div>
+</section>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userMessage");
+  const messages = document.getElementById("chatMessages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const user = document.createElement("p");
+  user.textContent = "You: " + question;
+  messages.appendChild(user);
+
+  const reply = document.createElement("p");
+  reply.style.color = "#71caff";
+  reply.textContent = "Glitch AI: Thanks for your question! AI connection is coming soon.";
+  messages.appendChild(reply);
+
+  input.value = "";
+}
+</script>
+  
 </body>
 </html>
