@@ -408,6 +408,7 @@ const typing = setInterval(() => {
     messages.scrollTop = messages.scrollHeight;
     } else {
     clearInterval(typing);
+    console.log("Marked:", typeof marked, "DOMPurify:", typeof DOMPurify);
 
     if (typeof marked !== "undefined" &&
         typeof DOMPurify !== "undefined") {
