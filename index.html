@@ -238,6 +238,7 @@ footer {
 
 <script>
 
+
 async function sendMessage() {
   const input = document.getElementById("userMessage");
   const messages = document.getElementById("chatMessages");
@@ -245,16 +246,23 @@ async function sendMessage() {
 
   if (!question) return;
 
+  // User message
   const user = document.createElement("p");
   user.textContent = "You: " + question;
+  user.style.cssText =
+    "background:#174b72;color:white;padding:12px;border-radius:12px;margin:10px 0 10px auto;max-width:85%;text-align:right;";
   messages.appendChild(user);
 
   input.value = "";
 
+  // Typing indicator
   const reply = document.createElement("p");
-  reply.style.color = "#71caff";
-  reply.textContent = "Glitch AI: Thinking...";
+  reply.textContent = "✦ Glitch AI is thinking...";
+  reply.style.cssText =
+    "background:#1b2d46;color:#71caff;padding:12px;border-radius:12px;max-width:85%;";
   messages.appendChild(reply);
+
+  messages.scrollTop = messages.scrollHeight;
 
   try {
     const response = await fetch(
@@ -269,11 +277,25 @@ async function sendMessage() {
     );
 
     const data = await response.json();
-    reply.textContent = "Glitch AI: " + (data.reply || data.error);
+    reply.textContent =
+      "✦ Glitch AI: " + (data.reply || data.error || "No reply received.");
+
   } catch (error) {
-    reply.textContent = "Glitch AI: Connection error. Please try again.";
+    reply.textContent =
+      "✦ Glitch AI: Connection error. Please try again.";
   }
+
+  messages.scrollTop = messages.scrollHeight;
 }
+
+// Press Enter to send
+document.getElementById("userMessage").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+
+
   
 </script>
   
