@@ -595,10 +595,38 @@ function newChat() {
   const messages = document.getElementById("chatMessages");
 
   messages.innerHTML = `
-    <p style="background:#1b2d46;color:#dcecff;padding:14px;border-radius:12px;max-width:85%;">
-      🤖 Hello! I'm Glitch AI. How can I help you today?
+  <div style="text-align:center;padding:30px 12px;">
+    <div style="font-size:48px;margin-bottom:15px;">✦</div>
+
+    <h2 style="color:#71caff;margin-bottom:10px;">
+      Welcome to Glitch AI
+    </h2>
+
+    <p style="color:#a9b6cc;line-height:1.7;">
+      Intelligence Beyond Limits.<br>
+      What would you like to explore today?
     </p>
-  `;
+
+    <div style="display:grid;gap:12px;margin-top:25px;">
+
+      <button onclick="document.getElementById('userMessage').value='Explain artificial intelligence';"
+      style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
+      🤖 Learn About AI
+      </button>
+
+      <button onclick="document.getElementById('userMessage').value='Give me some creative business ideas';"
+      style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
+      💡 Explore Business Ideas
+      </button>
+
+      <button onclick="document.getElementById('userMessage').value='Teach me programming';"
+      style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
+      💻 Learn Programming
+      </button>
+
+    </div>
+  </div>
+`;
 
   document.getElementById("historyPanel").style.display = "none";
 }
