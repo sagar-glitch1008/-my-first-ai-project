@@ -401,17 +401,27 @@ copyButton.onclick = async function() {
   }
 };
 
+
+const cursor = document.createElement("span");
+cursor.textContent = "▍";
+cursor.style.color = "#71caff";
+reply.appendChild(cursor);
+
+let blinkCount = 0;
+
 const typing = setInterval(() => {
   if (index < words.length) {
-    reply.textContent += words[index] + " ";
+    cursor.before(document.createTextNode(words[index] + " "));
     index++;
+
+    blinkCount++;
+    cursor.style.opacity =
+      Math.floor(blinkCount / 10) % 2 === 0 ? "1" : "0";
+
     messages.scrollTop = messages.scrollHeight;
-    } else {
+  } else {
     clearInterval(typing);
-    alert(
-  "marked.parse: " + typeof marked.parse +
-  "\nDOMPurify.sanitize: " + typeof DOMPurify.sanitize
-);
+    cursor.remove();
 
     if (typeof marked !== "undefined" &&
         typeof DOMPurify !== "undefined") {
@@ -426,7 +436,7 @@ const typing = setInterval(() => {
     messages.scrollTop = messages.scrollHeight;
   }
 }, 50);
-
+  
   
 
   currentChat.messages.push({
