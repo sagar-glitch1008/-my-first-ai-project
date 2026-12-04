@@ -376,9 +376,29 @@ const typing = setInterval(() => {
     reply.textContent += words[index] + " ";
     index++;
     messages.scrollTop = messages.scrollHeight;
+  
   } else {
     clearInterval(typing);
+
+    const copyButton = document.createElement("button");
+
+    copyButton.textContent = "📋 Copy Response";
+
+    copyButton.style.cssText =
+      "display:block;margin:8px 0 15px;padding:8px 12px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:8px;cursor:pointer;";
+
+    copyButton.onclick = async function() {
+      try {
+        await navigator.clipboard.writeText(answer);
+        copyButton.textContent = "✅ Copied!";
+      } catch (error) {
+        copyButton.textContent = "❌ Copy failed";
+      }
+    };
+
+    messages.appendChild(copyButton);
   }
+
 }, 50);
   
 
