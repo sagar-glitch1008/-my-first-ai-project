@@ -389,6 +389,7 @@ function showHistory() {
 }
 
 // Create history list
+
 function renderHistory() {
   const list = document.getElementById("historyList");
 
@@ -402,19 +403,56 @@ function renderHistory() {
   }
 
   chatHistory.forEach(chat => {
-    const button = document.createElement("button");
+    const container = document.createElement("div");
 
-    button.textContent = "💬 " + chat.title;
-    button.style.cssText =
-      "display:block;width:100%;padding:12px;margin:7px 0;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:8px;text-align:left;cursor:pointer;";
+    container.style.cssText =
+      "display:flex;gap:8px;margin:7px 0;";
 
-    button.onclick = function() {
+    const openButton = document.createElement("button");
+
+    openButton.textContent = "💬 " + chat.title;
+    openButton.style.cssText =
+      "flex:1;padding:12px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:8px;text-align:left;cursor:pointer;";
+
+    openButton.onclick = function() {
       loadChat(chat.id);
     };
 
-    list.appendChild(button);
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "🗑️";
+    deleteButton.style.cssText =
+      "padding:10px;background:#632b35;color:white;border:1px solid #a64b5b;border-radius:8px;cursor:pointer;";
+
+    deleteButton.onclick = function() {
+      if (confirm("Are you sure you want to delete this conversation?")) {
+        deleteChat(chat.id);
+      }
+    };
+
+    container.appendChild(openButton);
+    container.appendChild(deleteButton);
+    list.appendChild(container);
   });
 }
+
+// Delete one conversation
+function deleteChat(id) {
+  chatHistory = chatHistory.filter(chat => chat.id !== id);
+
+  if (currentChat && currentChat.id === id) {
+    currentChat = null;
+    newChat();
+  }
+
+  localStorage.setItem(
+    "glitchAIHistory",
+    JSON.stringify(chatHistory)
+  );
+
+  renderHistory();
+}
+  
 
 // Open an old conversation
 function loadChat(id) {
