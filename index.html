@@ -598,9 +598,7 @@ function newChat() {
   <div style="text-align:center;padding:30px 12px;">
     <div style="font-size:48px;margin-bottom:15px;">✦</div>
 
-    <h2 style="color:#71caff;margin-bottom:10px;">
-      Welcome to Glitch AI
-    </h2>
+    <h2 style="color:#71caff;">Welcome to Glitch AI</h2>
 
     <p style="color:#a9b6cc;line-height:1.7;">
       Intelligence Beyond Limits.<br>
@@ -609,24 +607,36 @@ function newChat() {
 
     <div style="display:grid;gap:12px;margin-top:25px;">
 
-      onclick="document.getElementById('userMessage').value='Explain artificial intelligence'; sendMessage();"
-      style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
-      🤖 Learn About AI
+      <button id="suggestAI" style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;">
+        🤖 Learn About AI
       </button>
 
-      onclick="document.getElementById('userMessage').value='Give me some creative business ideas'; sendMessage();"
-      style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
-      💡 Explore Business Ideas
+      <button id="suggestBusiness" style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;">
+        💡 Explore Business Ideas
       </button>
 
-      onclick="document.getElementById('userMessage').value='Teach me programming'; sendMessage();"
-      style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
-      💻 Learn Programming
+      <button id="suggestProgramming" style="padding:13px;background:#173d63;color:white;border:1px solid #38516f;border-radius:10px;">
+        💻 Learn Programming
       </button>
 
     </div>
   </div>
 `;
+
+document.getElementById("suggestAI").onclick = function() {
+  document.getElementById("userMessage").value = "Explain artificial intelligence";
+  sendMessage();
+};
+
+document.getElementById("suggestBusiness").onclick = function() {
+  document.getElementById("userMessage").value = "Give me some creative business ideas";
+  sendMessage();
+};
+
+document.getElementById("suggestProgramming").onclick = function() {
+  document.getElementById("userMessage").value = "Teach me programming";
+  sendMessage();
+};
 
   document.getElementById("historyPanel").style.display = "none";
 }
