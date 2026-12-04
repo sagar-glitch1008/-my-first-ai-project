@@ -301,24 +301,28 @@ function saveCurrentChat() {
 }
 
 // Display messages
+
 function displayMessage(role, content) {
   const messages = document.getElementById("chatMessages");
-  const message = document.createElement("p");
+  const message = document.createElement("div");
+
+  message.style.cssText =
+    "padding:13px 16px;margin:12px 0;max-width:88%;line-height:1.7;overflow-wrap:anywhere;";
 
   if (role === "user") {
-    message.textContent = "You: " + content;
-    message.style.cssText =
-      "background:#174b72;color:white;padding:12px;border-radius:12px;margin:10px 0 10px auto;max-width:85%;text-align:right;";
+    message.textContent = content;
+    message.style.cssText +=
+      "background:#174b72;color:white;border-radius:18px 18px 4px 18px;margin-left:auto;text-align:left;";
   } else {
     message.textContent = "✦ Glitch AI: " + content;
-    message.style.cssText =
-      "background:#1b2d46;color:#71caff;padding:12px;border-radius:12px;max-width:85%;";
+    message.style.cssText +=
+      "background:#1b2d46;color:#dcecff;border:1px solid #304563;border-radius:18px 18px 18px 4px;margin-right:auto;";
   }
 
   messages.appendChild(message);
   messages.scrollTop = messages.scrollHeight;
 }
-
+  
 // Send message
 async function sendMessage() {
   const input = document.getElementById("userMessage");
