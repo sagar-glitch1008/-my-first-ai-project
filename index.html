@@ -313,9 +313,13 @@ style="position:fixed;top:15px;right:15px;z-index:999;padding:10px 15px;backgrou
         placeholder="Message Glitch AI..."
         style="flex:1;min-width:0;padding:14px;background:#19263a;color:white;border:1px solid #38516f;border-radius:10px;outline:none;"
       >
-      <button class="btn" onclick="sendMessage()" style="padding:14px 18px;border:0;cursor:pointer;">
-        Send
-      </button>
+      <button onclick="startVoiceInput()" style="padding:14px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
+  🎙️
+</button>
+
+<button class="btn" onclick="sendMessage()" style="padding:14px 18px;border:0;cursor:pointer;">
+  Send
+</button>
     </div>
 
     <p style="font-size:11px;color:#8296b0;margin-top:14px;">
@@ -726,7 +730,44 @@ document.getElementById("suggestProgramming").onclick = function() {
 
   document.getElementById("historyPanel").style.display = "none";
 }
+// Voice Input
+function startVoiceInput() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
 
+  if (!SpeechRecognition) {
+    alert("Voice input is not supported in this browser. Try Chrome.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+    document.getElementById("userMessage").placeholder =
+      "Listening... Speak now";
+  };
+
+  recognition.onresult = function(event) {
+    const speech = event.results[0][0].transcript;
+
+    document.getElementById("userMessage").value = speech;
+  };
+
+  recognition.onerror = function() {
+    alert("Voice recognition failed. Please try again.");
+  };
+
+  recognition.onend = function() {
+    document.getElementById("userMessage").placeholder =
+      "Message Glitch AI...";
+  };
+
+  recognition.start();
+    }
 // Press Enter to send
 document.getElementById("userMessage").addEventListener("keydown", function(event) {
   if (event.key === "Enter") {
