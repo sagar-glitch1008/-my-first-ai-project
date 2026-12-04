@@ -191,29 +191,45 @@ footer {
   </div>
 </section>
   
-<section class="section" id="chatbot">
-  <h2>Meet Glitch AI Assistant</h2>
-  <p>Ask a question and explore the future of AI.</p>
 
-  <div class="card" style="max-width:600px;margin:30px auto;">
-    <div id="chatMessages" style="min-height:150px;text-align:left;padding:10px;">
-      <p style="color:#71caff;">
-        🤖 Glitch AI: Hello! Welcome. I'm your AI assistant.
+<section class="section" id="chatbot">
+  <h2>Meet Glitch AI</h2>
+  <p>Your intelligent AI companion. Ask anything.</p>
+
+  <div style="max-width:700px;margin:30px auto;background:#101a2c;border:1px solid #263b59;border-radius:18px;padding:20px;box-shadow:0 10px 35px #0006;">
+
+    <div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #263b59;padding-bottom:15px;">
+      <div style="width:42px;height:42px;background:#173d63;border-radius:50%;display:grid;place-items:center;font-size:22px;">✦</div>
+      <div>
+        <h3 style="margin:0;color:#71caff;">Glitch AI Assistant</h3>
+        <small style="color:#8da9c8;">● Online and ready</small>
+      </div>
+    </div>
+
+    <div id="chatMessages" style="min-height:180px;max-height:350px;overflow-y:auto;text-align:left;padding:15px 5px;">
+      <p style="background:#1b2d46;color:#dcecff;padding:14px;border-radius:12px;max-width:85%;">
+        🤖 Hello! I'm Glitch AI. How can I help you today?
       </p>
     </div>
 
-    <input
-      id="userMessage"
-      type="text"
-      placeholder="Type your message..."
-      style="width:100%;padding:14px;border-radius:8px;margin-bottom:12px;"
-    >
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input
+        id="userMessage"
+        type="text"
+        placeholder="Message Glitch AI..."
+        style="flex:1;min-width:0;padding:14px;background:#19263a;color:white;border:1px solid #38516f;border-radius:10px;outline:none;"
+      >
+      <button class="btn" onclick="sendMessage()" style="padding:14px 18px;border:0;cursor:pointer;">
+        Send
+      </button>
+    </div>
 
-    <button class="btn" onclick="sendMessage()">
-      Send Message
-    </button>
+    <p style="font-size:11px;color:#8296b0;margin-top:14px;">
+      Glitch AI can make mistakes. Verify important information.
+    </p>
   </div>
 </section>
+  
   
 
 <footer>
