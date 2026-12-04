@@ -205,6 +205,9 @@ footer {
         <small style="color:#8da9c8;">● Online and ready</small>
       </div>
     </div>
+    <button onclick="newChat()" style="margin-top:12px;padding:9px 15px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:8px;cursor:pointer;">
++ New Chat
+    </button>
 
     <div id="chatMessages" style="min-height:180px;max-height:350px;overflow-y:auto;text-align:left;padding:15px 5px;">
       <p style="background:#1b2d46;color:#dcecff;padding:14px;border-radius:12px;max-width:85%;">
@@ -288,6 +291,16 @@ async function sendMessage() {
   messages.scrollTop = messages.scrollHeight;
 }
 
+function newChat() {
+  const messages = document.getElementById("chatMessages");
+
+  messages.innerHTML = `
+    <p style="background:#1b2d46;color:#dcecff;padding:14px;border-radius:12px;max-width:85%;">
+      🤖 Hello! I'm Glitch AI. How can I help you today?
+    </p>
+  `;
+}
+  
 // Press Enter to send
 document.getElementById("userMessage").addEventListener("keydown", function(event) {
   if (event.key === "Enter") {
