@@ -262,6 +262,7 @@ style="position:fixed;top:15px;right:15px;z-index:999;padding:10px 15px;backgrou
 
 
 let currentChat = null;
+  let lastQuestion = "";
 let typingTimer = null;
 
 let chatHistory = [];
@@ -328,6 +329,7 @@ async function sendMessage() {
   const input = document.getElementById("userMessage");
   const messages = document.getElementById("chatMessages");
   const question = input.value.trim();
+  lastQuestion = question;
 
   if (!question) return;
 
@@ -459,6 +461,20 @@ typingTimer = null;
 
     copyButton.disabled = false;
 stopButton.remove();
+
+const regenerateButton = document.createElement("button");
+regenerateButton.textContent = "🔄 Regenerate Response";
+
+regenerateButton.style.cssText =
+  "display:block;margin:8px 0 15px;padding:10px 14px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:8px;cursor:pointer;";
+
+messages.appendChild(regenerateButton);
+
+regenerateButton.onclick = function() {
+  document.getElementById("userMessage").value = lastQuestion;
+  sendMessage();
+};
+
 messages.scrollTop = messages.scrollHeight;
   }
 }, 50);
