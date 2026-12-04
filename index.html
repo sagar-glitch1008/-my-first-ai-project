@@ -29,30 +29,6 @@
   gap: 5px;
 }
 
-.glitch-dots span {
-  width: 7px;
-  height: 7px;
-  background: #71caff;
-  border-radius: 50%;
-  animation: glitchBounce 0.8s infinite alternate;
-}
-
-.glitch-dots span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.glitch-dots span:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-@keyframes glitchBounce {
-  from { transform: translateY(0); }
-  to { transform: translateY(-7px); }
-}
-
-@keyframes glitchPulse {
-  50% { opacity: 0.4; transform: scale(1.15); }
-}
 <style>
 * { box-sizing: border-box; }
 
@@ -178,6 +154,54 @@ footer {
   header { padding: 18px 5%; }
   nav a { margin-left: 9px; font-size: 12px; }
   .hero { padding-top: 75px; }
+}
+  /* Glitch AI Loading Animation */
+
+.glitch-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1b2d46;
+  color: #71caff;
+  padding: 14px;
+  border-radius: 12px;
+  max-width: 85%;
+  margin: 12px 0;
+}
+
+.glitch-loader-logo {
+  font-size: 25px;
+  animation: glitchPulse 1s infinite;
+}
+
+.glitch-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.glitch-dots span {
+  width: 7px;
+  height: 7px;
+  background: #71caff;
+  border-radius: 50%;
+  animation: glitchBounce 0.8s infinite alternate;
+}
+
+.glitch-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.glitch-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes glitchBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+
+@keyframes glitchPulse {
+  50% { opacity: 0.4; transform: scale(1.15); }
 }
 </style>
   
