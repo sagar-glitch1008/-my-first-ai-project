@@ -132,6 +132,10 @@ footer {
   .hero { padding-top: 75px; }
 }
 </style>
+  
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  
 </head>
 
 <body id="glitchBody">
@@ -341,7 +345,7 @@ async function sendMessage() {
   input.value = "";
   saveCurrentChat();
 
-  const reply = document.createElement("p");
+const reply = document.createElement("div");
   reply.textContent = "✦ Glitch AI is thinking...";
   reply.style.cssText =
     "background:#1b2d46;color:#71caff;padding:12px;border-radius:12px;max-width:85%;";
@@ -402,9 +406,20 @@ const typing = setInterval(() => {
     reply.textContent += words[index] + " ";
     index++;
     messages.scrollTop = messages.scrollHeight;
-  } else {
+    } else {
     clearInterval(typing);
+
+    if (typeof marked !== "undefined" &&
+        typeof DOMPurify !== "undefined") {
+      reply.innerHTML =
+        "<strong>✦ Glitch AI:</strong><br>" +
+        DOMPurify.sanitize(marked.parse(answer));
+    } else {
+      reply.textContent = "✦ Glitch AI: " + answer;
+    }
+
     copyButton.disabled = false;
+    messages.scrollTop = messages.scrollHeight;
   }
 }, 50);
 
