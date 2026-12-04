@@ -134,7 +134,13 @@ footer {
 </style>
 </head>
 
-<body>
+<body id="glitchBody">
+  
+<button onclick="toggleTheme()" id="themeButton"
+style="position:fixed;top:15px;right:15px;z-index:999;padding:10px 15px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:20px;cursor:pointer;">
+☀️ Light Mode
+</button>
+  
 
 <header>
   <div class="logo">✦ GLITCH AI</div>
@@ -537,6 +543,29 @@ document.getElementById("userMessage").addEventListener("keydown", function(even
 renderHistory();
   
 
+let isLightMode = false;
+
+function toggleTheme() {
+  const body = document.getElementById("glitchBody");
+  const button = document.getElementById("themeButton");
+
+  isLightMode = !isLightMode;
+
+  if (isLightMode) {
+    body.style.background = "#f3f6fb";
+    body.style.color = "#172033";
+    button.textContent = "🌙 Dark Mode";
+    button.style.background = "#ffffff";
+    button.style.color = "#173d63";
+  } else {
+    body.style.background = "#080d1b";
+    body.style.color = "#ffffff";
+    button.textContent = "☀️ Light Mode";
+    button.style.background = "#173d63";
+    button.style.color = "#71caff";
+  }
+      }
+  
 
   
 </script>
