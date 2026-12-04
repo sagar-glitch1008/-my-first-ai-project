@@ -365,7 +365,22 @@ async function sendMessage() {
     answer = "Connection error. Please try again.";
   }
 
-  reply.textContent = "✦ Glitch AI: " + answer;
+  
+reply.textContent = "✦ Glitch AI: ";
+
+let words = answer.split(" ");
+let index = 0;
+
+const typing = setInterval(() => {
+  if (index < words.length) {
+    reply.textContent += words[index] + " ";
+    index++;
+    messages.scrollTop = messages.scrollHeight;
+  } else {
+    clearInterval(typing);
+  }
+}, 50);
+  
 
   currentChat.messages.push({
     role: "assistant",
