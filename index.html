@@ -251,6 +251,65 @@ footer {
 <script>
 
 
+
+let currentChat = null;
+
+let chatHistory = [];
+
+try {
+  chatHistory = JSON.parse(localStorage.getItem("glitchAIHistory") || "[]");
+} catch (error) {
+  chatHistory = [];
+}
+
+// Save conversation
+function saveCurrentChat() {
+  if (!currentChat) return;
+
+  currentChat.updatedAt = Date.now();
+
+  const index = chatHistory.findIndex(
+    chat => chat.id === currentChat.id
+  );
+
+  if (index === -1) {
+    chatHistory.unshift(currentChat);
+  } else {
+    chatHistory[index] = currentChat;
+  }
+
+  try {
+    localStorage.setItem(
+      "glitchAIHistory",
+      JSON.stringify(chatHistory)
+    );
+  } catch (error) {
+    console.log("Could not save chat history.");
+  }
+
+  renderHistory();
+}
+
+// Display messages
+function displayMessage(role, content) {
+  const messages = document.getElementById("chatMessages");
+  const message = document.createElement("p");
+
+  if (role === "user") {
+    message.textContent = "You: " + content;
+    message.style.cssText =
+      "background:#174b72;color:white;padding:12px;border-radius:12px;margin:10px 0 10px auto;max-width:85%;text-align:right;";
+  } else {
+    message.textContent = "✦ Glitch AI: " + content;
+    message.style.cssText =
+      "background:#1b2d46;color:#71caff;padding:12px;border-radius:12px;max-width:85%;";
+  }
+
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// Send message
 async function sendMessage() {
   const input = document.getElementById("userMessage");
   const messages = document.getElementById("chatMessages");
@@ -258,23 +317,33 @@ async function sendMessage() {
 
   if (!question) return;
 
-  // User message
-  const user = document.createElement("p");
-  user.textContent = "You: " + question;
-  user.style.cssText =
-    "background:#174b72;color:white;padding:12px;border-radius:12px;margin:10px 0 10px auto;max-width:85%;text-align:right;";
-  messages.appendChild(user);
+  if (!currentChat) {
+    currentChat = {
+      id: Date.now().toString(),
+      title: question.slice(0, 40),
+      messages: [],
+      updatedAt: Date.now()
+    };
+  }
 
+  currentChat.messages.push({
+    role: "user",
+    content: question
+  });
+
+  displayMessage("user", question);
   input.value = "";
+  saveCurrentChat();
 
-  // Typing indicator
   const reply = document.createElement("p");
   reply.textContent = "✦ Glitch AI is thinking...";
   reply.style.cssText =
     "background:#1b2d46;color:#71caff;padding:12px;border-radius:12px;max-width:85%;";
-  messages.appendChild(reply);
 
+  messages.appendChild(reply);
   messages.scrollTop = messages.scrollHeight;
+
+  let answer;
 
   try {
     const response = await fetch(
@@ -289,26 +358,88 @@ async function sendMessage() {
     );
 
     const data = await response.json();
-    reply.textContent =
-      "✦ Glitch AI: " + (data.reply || data.error || "No reply received.");
+
+    answer = data.reply || data.error || "No reply received.";
 
   } catch (error) {
-    reply.textContent =
-      "✦ Glitch AI: Connection error. Please try again.";
+    answer = "Connection error. Please try again.";
   }
 
+  reply.textContent = "✦ Glitch AI: " + answer;
+
+  currentChat.messages.push({
+    role: "assistant",
+    content: answer
+  });
+
+  saveCurrentChat();
   messages.scrollTop = messages.scrollHeight;
 }
+
+// Show saved conversations
 function showHistory() {
   const panel = document.getElementById("historyPanel");
 
   if (panel.style.display === "none") {
     panel.style.display = "block";
+    renderHistory();
   } else {
     panel.style.display = "none";
   }
-      }
+}
+
+// Create history list
+function renderHistory() {
+  const list = document.getElementById("historyList");
+
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  if (chatHistory.length === 0) {
+    list.textContent = "No previous conversations yet.";
+    return;
+  }
+
+  chatHistory.forEach(chat => {
+    const button = document.createElement("button");
+
+    button.textContent = "💬 " + chat.title;
+    button.style.cssText =
+      "display:block;width:100%;padding:12px;margin:7px 0;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:8px;text-align:left;cursor:pointer;";
+
+    button.onclick = function() {
+      loadChat(chat.id);
+    };
+
+    list.appendChild(button);
+  });
+}
+
+// Open an old conversation
+function loadChat(id) {
+  const selectedChat = chatHistory.find(
+    chat => chat.id === id
+  );
+
+  if (!selectedChat) return;
+
+  currentChat = selectedChat;
+
+  const messages = document.getElementById("chatMessages");
+  messages.innerHTML = "";
+
+  currentChat.messages.forEach(message => {
+    displayMessage(message.role, message.content);
+  });
+
+  document.getElementById("historyPanel").style.display = "none";
+}
+
+// Start a new conversation
 function newChat() {
+  currentChat = null;
+
   const messages = document.getElementById("chatMessages");
 
   messages.innerHTML = `
@@ -316,14 +447,20 @@ function newChat() {
       🤖 Hello! I'm Glitch AI. How can I help you today?
     </p>
   `;
+
+  document.getElementById("historyPanel").style.display = "none";
 }
-  
+
 // Press Enter to send
 document.getElementById("userMessage").addEventListener("keydown", function(event) {
   if (event.key === "Enter") {
     sendMessage();
   }
 });
+
+// Load history when the page opens
+renderHistory();
+  
 
 
   
