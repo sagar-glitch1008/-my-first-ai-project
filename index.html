@@ -5,6 +5,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Glitch AI | Intelligence Beyond Limits</title>
+  /* Glitch AI Loading Animation */
+
+.glitch-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1b2d46;
+  color: #71caff;
+  padding: 14px;
+  border-radius: 12px;
+  max-width: 85%;
+  margin: 12px 0;
+}
+
+.glitch-loader-logo {
+  font-size: 25px;
+  animation: glitchPulse 1s infinite;
+}
+
+.glitch-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.glitch-dots span {
+  width: 7px;
+  height: 7px;
+  background: #71caff;
+  border-radius: 50%;
+  animation: glitchBounce 0.8s infinite alternate;
+}
+
+.glitch-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.glitch-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes glitchBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+
+@keyframes glitchPulse {
+  50% { opacity: 0.4; transform: scale(1.15); }
+}
 <style>
 * { box-sizing: border-box; }
 
@@ -352,10 +400,24 @@ async function sendMessage() {
   saveCurrentChat();
 
 const reply = document.createElement("div");
-  reply.textContent = "✦ Glitch AI is thinking...";
-  reply.style.cssText =
-    "background:#1b2d46;color:#71caff;padding:12px;border-radius:12px;max-width:85%;";
 
+reply.className = "glitch-loading";
+
+reply.innerHTML = `
+  <div class="glitch-loader-logo">✦</div>
+
+  <div>
+    <div style="margin-bottom:8px;">
+      Glitch AI is thinking...
+    </div>
+
+    <div class="glitch-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+`;
   messages.appendChild(reply);
   messages.scrollTop = messages.scrollHeight;
 
