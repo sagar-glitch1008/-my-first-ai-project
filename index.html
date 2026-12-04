@@ -208,6 +208,15 @@ footer {
     <button onclick="newChat()" style="margin-top:12px;padding:9px 15px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:8px;cursor:pointer;">
 + New Chat
     </button>
+    <button onclick="showHistory()" style="margin-top:12px;margin-left:8px;padding:9px 15px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:8px;cursor:pointer;">
+📚 Chat History
+    </button>
+    
+<div id="historyPanel" style="display:none;background:#19263a;padding:12px;border-radius:10px;margin:12px 0;text-align:left;">
+  <h4 style="color:#71caff;">Previous Conversations</h4>
+  <div id="historyList"></div>
+</div>
+    
 
     <div id="chatMessages" style="min-height:180px;max-height:350px;overflow-y:auto;text-align:left;padding:15px 5px;">
       <p style="background:#1b2d46;color:#dcecff;padding:14px;border-radius:12px;max-width:85%;">
@@ -290,7 +299,15 @@ async function sendMessage() {
 
   messages.scrollTop = messages.scrollHeight;
 }
+function showHistory() {
+  const panel = document.getElementById("historyPanel");
 
+  if (panel.style.display === "none") {
+    panel.style.display = "block";
+  } else {
+    panel.style.display = "none";
+  }
+      }
 function newChat() {
   const messages = document.getElementById("chatMessages");
 
