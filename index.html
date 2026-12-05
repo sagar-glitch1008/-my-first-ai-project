@@ -211,13 +211,40 @@ footer {
 </head>
 
 <body id="glitchBody">
+  <button onclick="toggleSidebar()" id="menuButton"
+style="position:fixed;top:15px;left:15px;z-index:1000;padding:10px 15px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
+☰ Menu
+  </button>
   
 <button onclick="toggleTheme()" id="themeButton"
 style="position:fixed;top:15px;right:15px;z-index:999;padding:10px 15px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:20px;cursor:pointer;">
 ☀️ Light Mode
 </button>
   
+<aside id="sidebar" style="
+position:fixed;
+top:0;
+left:-280px;
+width:260px;
+height:100vh;
+background:#101a2c;
+border-right:1px solid #263b59;
+padding:80px 20px 20px;
+z-index:998;
+transition:left 0.3s ease;
+">
 
+<h2 style="color:#71caff;">✦ Glitch AI</h2>
+
+<button onclick="newChat()" style="width:100%;padding:12px;margin:10px 0;background:#173d63;color:white;border:0;border-radius:8px;">
++ New Chat
+</button>
+
+<button onclick="showHistory()" style="width:100%;padding:12px;margin:10px 0;background:#173d63;color:white;border:0;border-radius:8px;">
+📚 Chat History
+</button>
+
+</aside>
 <header>
   <div class="logo">✦ GLITCH AI</div>
   <nav>
@@ -399,7 +426,16 @@ function displayMessage(role, content) {
   messages.appendChild(message);
   messages.scrollTop = messages.scrollHeight;
 }
-  
+  // Toggle Sidebar
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+
+  if (sidebar.style.left === "0px") {
+    sidebar.style.left = "-280px";
+  } else {
+    sidebar.style.left = "0px";
+  }
+}
 // Send message
 async function sendMessage() {
   const input = document.getElementById("userMessage");
