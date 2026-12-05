@@ -286,6 +286,19 @@ footer {
     0 0 15px #168cff,
     0 0 30px #168cff;
 }
+  .glitch-chat-box {
+  border: 1px solid #168cff !important;
+  animation: chatGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes chatGlow {
+  from {
+    box-shadow: 0 0 5px #168cff;
+  }
+  to {
+    box-shadow: 0 0 22px #168cff;
+  }
+}
 </style>
 
   
@@ -435,7 +448,7 @@ Intelligence Beyond Limits
   <h2 class="glitch-heading">Meet Glitch AI</h2>
   <p>Your intelligent AI companion. Ask anything.</p>
 
-  <div style="max-width:700px;margin:30px auto;background:#101a2c;border:1px solid #263b59;border-radius:18px;padding:20px;box-shadow:0 10px 35px #0006;">
+  <div class="glitch-chat-box" style="max-width:700px;margin:30px auto;background:#101a2c;border:1px solid #263b59;border-radius:18px;padding:20px;box-shadow:0 10px 35px #0006;">
 
     <div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #263b59;padding-bottom:15px;">
       <div style="width:42px;height:42px;background:#173d63;border-radius:50%;display:grid;place-items:center;font-size:22px;">✦</div>
