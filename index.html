@@ -608,54 +608,7 @@ stopSpeakingButton.onclick = function() {
   window.speechSynthesis.cancel();
 };
 
-// Voice Output Controls
 
-const speakButton = document.createElement("button");
-speakButton.textContent = "🔊 Speak Answer";
-
-const pauseButton = document.createElement("button");
-pauseButton.textContent = "⏸ Pause";
-
-const resumeButton = document.createElement("button");
-resumeButton.textContent = "▶ Resume";
-
-const stopSpeakingButton = document.createElement("button");
-stopSpeakingButton.textContent = "⏹ Stop Speaking";
-
-const voiceButtons = [
-  speakButton,
-  pauseButton,
-  resumeButton,
-  stopSpeakingButton
-];
-
-voiceButtons.forEach(button => {
-  button.style.cssText =
-    "padding:10px;margin:5px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:10px;cursor:pointer;";
-  messages.appendChild(button);
-});
-
-speakButton.onclick = function() {
-  window.speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(answer);
-  speech.lang = "en-IN";
-  speech.rate = 1;
-
-  window.speechSynthesis.speak(speech);
-};
-
-pauseButton.onclick = function() {
-  window.speechSynthesis.pause();
-};
-
-resumeButton.onclick = function() {
-  window.speechSynthesis.resume();
-};
-
-stopSpeakingButton.onclick = function() {
-  window.speechSynthesis.cancel();
-};
 
 regenerateButton.onclick = function() {
   document.getElementById("userMessage").value = lastQuestion;
