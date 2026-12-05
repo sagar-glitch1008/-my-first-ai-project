@@ -233,13 +233,13 @@ z-index:997;">
 position:fixed;
 top:0;
 left:-280px;
-width:260px;
+width:min(280px, 85vw);
 height:100vh;
 background:#101a2c;
 border-right:1px solid #263b59;
 padding:80px 20px 20px;
 z-index:998;
-transition:left 0.3s ease;
+transition:left 0.35s cubic-bezier(0.4,0,0.2,1);
 ">
 <button onclick="toggleSidebar()" style="
 position:absolute;
@@ -273,6 +273,23 @@ YOUR AI WORKSPACE
 <p style="color:#8296b0;font-size:12px;">
   GLITCH AI • INTELLIGENCE BEYOND LIMITS
 </p>
+  <div style="
+position:absolute;
+bottom:20px;
+left:20px;
+right:20px;
+padding:12px;
+background:#19263a;
+border:1px solid #263b59;
+border-radius:10px;
+color:#71caff;
+font-size:13px;
+">
+✦ Glitch AI
+<p style="color:#8296b0;margin:5px 0 0;font-size:11px;">
+Intelligence Beyond Limits
+</p>
+  </div>
 </aside>
 <header>
   <div class="logo">✦ GLITCH AI</div>
