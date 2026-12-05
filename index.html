@@ -220,7 +220,15 @@ style="position:fixed;top:15px;left:15px;z-index:1000;padding:10px 15px;backgrou
 style="position:fixed;top:15px;right:15px;z-index:999;padding:10px 15px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:20px;cursor:pointer;">
 ☀️ Light Mode
 </button>
-  
+ <div id="sidebarOverlay"
+onclick="toggleSidebar()"
+style="
+display:none;
+position:fixed;
+inset:0;
+background:#0009;
+z-index:997;">
+ </div> 
 <aside id="sidebar" style="
 position:fixed;
 top:0;
@@ -246,7 +254,14 @@ cursor:pointer;">
 ✕
 </button>
 <h2 style="color:#71caff;">✦ Glitch AI</h2>
+  <p style="color:#8296b0;font-size:12px;">
+YOUR AI WORKSPACE
+</p>
 
+<hr style="border:0;border-top:1px solid #263b59;margin:18px 0;">
+<p style="color:#8296b0;font-size:12px;margin-top:20px;">
+  CONVERSATIONS
+</p>
 <button onclick="newChat()" style="width:100%;padding:12px;margin:10px 0;background:#173d63;color:white;border:0;border-radius:8px;">
 + New Chat
 </button>
@@ -254,7 +269,10 @@ cursor:pointer;">
 <button onclick="showHistory()" style="width:100%;padding:12px;margin:10px 0;background:#173d63;color:white;border:0;border-radius:8px;">
 📚 Chat History
 </button>
-
+<hr style="border:0;border-top:1px solid #263b59;margin:20px 0;">
+<p style="color:#8296b0;font-size:12px;">
+  GLITCH AI • INTELLIGENCE BEYOND LIMITS
+</p>
 </aside>
 <header>
   <div class="logo">✦ GLITCH AI</div>
@@ -440,11 +458,14 @@ function displayMessage(role, content) {
   // Toggle Sidebar
 function toggleSidebar() {
   const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebarOverlay");
 
   if (sidebar.style.left === "0px") {
     sidebar.style.left = "-280px";
+    overlay.style.display = "none";
   } else {
     sidebar.style.left = "0px";
+    overlay.style.display = "block";
   }
 }
 // Send message
