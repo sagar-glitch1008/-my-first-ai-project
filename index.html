@@ -184,10 +184,35 @@ footer {
   border-top: 1px solid #202a42;
 }
 
-@media(max-width:500px) {
-  header { padding: 18px 5%; }
-  nav a { margin-left: 9px; font-size: 12px; }
-  .hero { padding-top: 75px; }
+@media (max-width: 600px) {
+  header {
+    padding: 75px 15px 15px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    display: flex;
+    gap: 15px;
+  }
+
+  nav a {
+    margin-left: 0;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding-top: 75px;
+  }
+
+  #menuButton,
+  #themeButton {
+    top: 12px;
+  }
 }
   /* Glitch AI Loading Animation */
 
