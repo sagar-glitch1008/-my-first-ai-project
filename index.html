@@ -298,7 +298,20 @@ footer {
   to {
     box-shadow: 0 0 22px #168cff;
   }
+}.glitch-logo {
+  animation: logoPulse 2s ease-in-out infinite alternate;
 }
+
+@keyframes logoPulse {
+  from {
+    text-shadow: 0 0 5px #168cff;
+  }
+  to {
+    text-shadow: 0 0 20px #71caff,
+                 0 0 35px #168cff;
+  }
+}
+  
 </style>
 
   
@@ -389,7 +402,7 @@ Intelligence Beyond Limits
   </div>
 </aside>
 <header>
-  <div class="logo">✦ GLITCH AI</div>
+  <div class="logo glitch-logo">✦ GLITCH AI</div>
   <nav>
     <a href="#home">Home</a>
     <a href="#features">Features</a>
