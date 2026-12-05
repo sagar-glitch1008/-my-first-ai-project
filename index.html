@@ -261,7 +261,26 @@ footer {
     margin: 15px auto;
   }
 }
+/* Your existing CSS here */
 
+/* Glitch AI Welcome Animation */
+
+.welcome-animation {
+  animation: welcomeFade 1s ease-out;
+}
+
+@keyframes welcomeFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+</style>
 </style>
   
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -433,7 +452,7 @@ Intelligence Beyond Limits
     
 
     <div id="chatMessages" style="min-height:180px;max-height:60vh;overflow-y:auto;overflow-x:hidden;text-align:left;padding:15px 5px;width:100%;">
-      <p style="background:#1b2d46;color:#dcecff;padding:14px;border-radius:12px;max-width:85%;">
+      <p class="welcome-animation" style="background:#1b2d46;color:#dcecff;padding:14px;border-radius:12px;max-width:85%;">
         🤖 Hello! I'm Glitch AI. How can I help you today?
       </p>
     </div>
