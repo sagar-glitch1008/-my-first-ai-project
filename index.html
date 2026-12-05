@@ -32,12 +32,14 @@
 <style>
 * { box-sizing: border-box; }
 
-body {
+  body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #080d1b;
   color: white;
-}
+  overflow-x: hidden;
+  width: 100%;
+  }
 
 header {
   display: flex;
@@ -203,6 +205,31 @@ footer {
 @keyframes glitchPulse {
   50% { opacity: 0.4; transform: scale(1.15); }
 }
+    /* Your existing CSS ends here */
+
+@media (max-width: 600px) {
+  header {
+    padding: 70px 15px 15px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .section {
+    padding: 25px 12px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+    margin: 15px auto;
+  }
+}
+
 </style>
   
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
