@@ -529,20 +529,44 @@ Intelligence Beyond Limits
       </p>
     </div>
 
-    <div style="display:flex;gap:8px;align-items:center;">
-      <input
-        id="userMessage"
-        type="text"
-        placeholder="Message Glitch AI..."
-        style="flex:1;min-width:0;padding:14px;background:#19263a;color:white;border:1px solid #38516f;border-radius:10px;outline:none;"
-      >
-      <button onclick="startVoiceInput()" style="padding:14px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
-  🎙️
-</button>
+    
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
 
-<button class="btn" onclick="sendMessage()" style="padding:14px 18px;border:0;cursor:pointer;">
-  Send
-</button>
+  <input
+    type="file"
+    id="fileUpload"
+    accept="image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx"
+    multiple
+    hidden
+    onchange="document.getElementById('selectedFiles').textContent = Array.from(this.files).map(file => '📎 ' + file.name).join(', ')"
+  >
+
+  <button type="button"
+    onclick="document.getElementById('fileUpload').click()"
+    style="padding:14px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
+    📎
+  </button>
+
+  <input
+    id="userMessage"
+    type="text"
+    placeholder="Message Glitch AI..."
+    style="flex:1;min-width:0;padding:14px;background:#19263a;color:white;border:1px solid #38516f;border-radius:10px;outline:none;"
+  >
+
+  <button type="button" onclick="startVoiceInput()"
+    style="padding:14px;background:#173d63;color:#71caff;border:1px solid #38516f;border-radius:10px;cursor:pointer;">
+    🎙️
+  </button>
+
+  <button type="button" class="btn" onclick="sendMessage()" style="padding:14px 18px;border:0;cursor:pointer;">
+    Send
+  </button>
+
+</div>
+
+<p id="selectedFiles" style="color:#71caff;font-size:12px;overflow-wrap:anywhere;"></p>
+    
     </div>
 
     <p style="font-size:11px;color:#8296b0;margin-top:14px;">
