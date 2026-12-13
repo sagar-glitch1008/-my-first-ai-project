@@ -1263,6 +1263,11 @@ showImageHistory();
     style="display:none;text-align:center;margin-top:12px;color:#71caff;">
     ⬇️ Download Edited Photo
   </a>
+  <div id="editedPhotoHistory" style="margin-top:20px;">
+  <h3>🖼️ Your Edited Photo History</h3>
+  <div id="editedPhotoHistoryList"></div>
+  <button onclick="clearEditedPhotoHistory()">Clear History</button>
+  </div>
 </section>
 
 <script>
@@ -1303,6 +1308,17 @@ async function editAIPhoto() {
   button.textContent = "⏳ Editing...";
   status.textContent = "Glitch AI is editing your photo...";
   output.style.display = "none";
+  let editedHistory = JSON.parse(localStorage.getItem("glitchEditedPhotoHistory") || "[]");
+
+editedHistory.unshift(data.image);
+
+if (editedHistory.length > 10) {
+  editedHistory = editedHistory.slice(0, 10);
+}
+
+localStorage.setItem("glitchEditedPhotoHistory", JSON.stringify(editedHistory));
+
+showEditedPhotoHistory();
   download.style.display = "none";
 
   try {
@@ -1355,6 +1371,36 @@ async function editAIPhoto() {
     button.textContent = "✨ Edit My Photo";
   }
 }
+  function showEditedPhotoHistory() {
+  const history = JSON.parse(localStorage.getItem("glitchEditedPhotoHistory") || "[]");
+  const list = document.getElementById("editedPhotoHistoryList");
+
+  list.innerHTML = "";
+
+  history.forEach((src, index) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Edited photo " + (index + 1);
+    img.style.cssText = "width:100px;height:100px;object-fit:cover;border-radius:10px;margin:5px;cursor:pointer;";
+
+    img.onclick = function() {
+      const output = document.getElementById("editedPhoto");
+      output.src = src;
+      output.style.display = "block";
+
+      const download = document.getElementById("downloadEditedPhoto");
+      download.href = src;
+      download.style.display = "block";
+    };
+
+    list.appendChild(img);
+  });
+}
+
+function clearEditedPhotoHistory() {
+  localStorage.removeItem("glitchEditedPhotoHistory");
+  showEditedPhotoHistory();
+}
 function showImageHistory() {
   const history = JSON.parse(localStorage.getItem("glitchImageHistory") || "[]");
   const list = document.getElementById("imageHistoryList");
@@ -1386,6 +1432,7 @@ function clearImageHistory() {
   showImageHistory();
 }
 showImageHistory();
+showEditedPhotoHistory();
 </script>
   
 
