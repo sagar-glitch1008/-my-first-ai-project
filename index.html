@@ -1344,15 +1344,20 @@ showEditedPhotoHistory();
     formData.append("image", blob, "photo.jpg");
     formData.append("prompt", prompt);
 
-    const response = await fetch(
-      "https://glitch-ai-photo-editor.rkalachimmad.workers.dev",
-      {
-        method: "POST",
-        body: formData
-      }
-    );
+    try {
+  status.textContent = "TEST: Sending photo to Cloudflare...";
 
-    const data = await response.json();
+  const response = await fetch(
+    "https://glitch-ai-photo-editor.rkalachimmad.workers.dev",
+    {
+      method: "POST",
+      body: formData
+    }
+  );
+
+  status.textContent = "TEST: Cloudflare responded!";
+
+  const data = await response.json();
 
     if (!response.ok || !data.image) {
       throw new Error(data.error || "Editing failed.");
