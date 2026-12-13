@@ -1142,6 +1142,15 @@ function toggleTheme() {
   <h2 style="text-align:center;">🎨 Glitch AI Image Studio</h2>
   <p style="text-align:center;color:#a9c8e8;">Turn your imagination into images.</p>
 
+<select id="imageStyle" style="width:100%;padding:13px;margin-bottom:12px;border-radius:10px;background:#080d1b;color:white;border:1px solid #42658a;font-size:15px;">
+  <option value="Photorealistic style">📸 Realistic</option>
+  <option value="Anime art style">🌸 Anime</option>
+  <option value="High-quality 3D render">🧊 3D</option>
+  <option value="Cartoon illustration style">🎨 Cartoon</option>
+  <option value="Cinematic movie style">🎬 Cinematic</option>
+  <option value="Fantasy digital art style">🐉 Fantasy</option>
+</select>
+  
   <textarea id="imagePrompt" placeholder="Describe the image you want to create..." style="width:100%;min-height:100px;padding:12px;box-sizing:border-box;border-radius:10px;background:#080d1b;color:white;border:1px solid #42658a;font-size:15px;"></textarea>
 
   <button id="generateImageBtn" onclick="generateAIImage()" style="width:100%;padding:14px;margin-top:12px;border:0;border-radius:10px;background:#1685e8;color:white;font-weight:bold;font-size:16px;">
@@ -1160,6 +1169,7 @@ function toggleTheme() {
 <script>
 async function generateAIImage() {
   const prompt = document.getElementById("imagePrompt").value.trim();
+  const style = document.getElementById("imageStyle").value;const finalPrompt = style + ", " + prompt;
   const status = document.getElementById("imageStatus");
   const button = document.getElementById("generateImageBtn");
   const image = document.getElementById("generatedImage");
@@ -1182,7 +1192,7 @@ async function generateAIImage() {
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt })
+        body: JSON.stringify({ prompt: finalPrompt })
       }
     );
 
