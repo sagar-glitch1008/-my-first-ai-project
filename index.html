@@ -1160,6 +1160,11 @@ function toggleTheme() {
   <p id="imageStatus" style="text-align:center;color:#71caff;"></p>
 
   <img id="generatedImage" alt="Your generated image" style="display:none;width:100%;margin-top:15px;border-radius:12px;">
+  <div id="imageHistory" style="margin-top:20px;">
+  <h3>🖼️ Your Image History</h3>
+  <div id="imageHistoryList"></div>
+  <button onclick="clearImageHistory()">Clear History</button>
+  </div>
 
   <a id="downloadImage" download="glitch-ai-image.jpg" style="display:none;display:block;text-align:center;margin-top:12px;color:#71caff;">
     ⬇️ Download Image
@@ -1203,6 +1208,17 @@ async function generateAIImage() {
     }
 
     image.src = data.image;
+    let history = JSON.parse(localStorage.getItem("glitchImageHistory") || "[]");
+
+history.unshift(data.image);
+
+if (history.length > 10) {
+  history = history.slice(0, 10);
+}
+
+localStorage.setItem("glitchImageHistory", JSON.stringify(history));
+
+showImageHistory();
     image.style.display = "block";
     download.href = data.image;
     download.style.display = "block";
@@ -1339,6 +1355,37 @@ async function editAIPhoto() {
     button.textContent = "✨ Edit My Photo";
   }
 }
+function showImageHistory() {
+  const history = JSON.parse(localStorage.getItem("glitchImageHistory") || "[]");
+  const list = document.getElementById("imageHistoryList");
+
+  list.innerHTML = "";
+
+  history.forEach((src, index) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Saved image " + (index + 1);
+    img.style.cssText = "width:100px;height:100px;object-fit:cover;border-radius:10px;margin:5px;cursor:pointer;";
+
+    img.onclick = function() {
+      const mainImage = document.getElementById("generatedImage");
+      mainImage.src = src;
+      mainImage.style.display = "block";
+
+      const download = document.getElementById("downloadImage");
+      download.href = src;
+      download.style.display = "block";
+    };
+
+    list.appendChild(img);
+  });
+}
+
+function clearImageHistory() {
+  localStorage.removeItem("glitchImageHistory");
+  showImageHistory();
+}
+showImageHistory();
 </script>
   
 
