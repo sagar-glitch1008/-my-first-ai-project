@@ -1308,17 +1308,7 @@ async function editAIPhoto() {
   button.textContent = "⏳ Editing...";
   status.textContent = "TEST 1: Function started!";
   output.style.display = "none";
-  let editedHistory = JSON.parse(localStorage.getItem("glitchEditedPhotoHistory") || "[]");
-
-editedHistory.unshift(data.image);
-
-if (editedHistory.length > 10) {
-  editedHistory = editedHistory.slice(0, 10);
-}
-
-localStorage.setItem("glitchEditedPhotoHistory", JSON.stringify(editedHistory));
-
-showEditedPhotoHistory();
+  
   download.style.display = "none";
 
   try {
